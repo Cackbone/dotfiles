@@ -15,20 +15,26 @@ Arrange the windows the way you like on that screen and save it (Mod+Shift+F8): 
 positions and sizes and the screen's view and zoom go to showcase.json, next to this
 script. Mod+F8 puts the saved layout back, reusing the windows that are open and opening
 the missing ones; with nothing saved, the default arrangement above, around the view.
-At login (driftwm autostart) the saved layout opens by itself when its screen is connected.
+At login (driftwm autostart) the saved layout opens by itself when its screen is connected,
+then follows that screen: unplugged, its showcase windows close (out of view, btop, cava,
+the clock… would go on running); plugged back in, the saved layout opens on it again.
 
 Usage: showcase.py             restore the saved layout (else the default one)
        showcase.py save        save the windows of the biggest screen's current desktop
-       showcase.py --login     restore, if the saved screen is connected (session start)
+       showcase.py --login     restore, if the saved screen is connected, then follow it (session start)
+       showcase.py follow      just follow the saved screen: close / reopen with it
        showcase.py clock|keys  (the content of those two panes)
 """
 import json, os, shutil, signal, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import nav  # noqa: E402  (msg, area, LAYOUT, BAR)
-from guard import cursor_to  # noqa: E402
+from guard import cursor_to, latest_states  # noqa: E402
 
 GAP = 20
+# follow: how long the saved screen must stay unplugged / plugged in before the showcase
+# closes / reopens (a monitor re-syncing or a KVM switch can drop it for a moment)
+GONE_AFTER, BACK_AFTER = 10, 2
 HERE = os.path.realpath(__file__)
 SAVED = os.environ.get("SHOWCASE_FILE") or os.path.join(os.path.dirname(HERE), "showcase.json")
 DOTFILES = os.path.expanduser("~/Documents/opensource/dotfiles")
@@ -260,6 +266,67 @@ def restore(login=False):
         nav.msg("focus", "--id", target)
 
 
+# ---------------------------------------------------------------- follow the screen
+_saved = (None, None)                                           # (mtime, layout)
+
+
+def saved_layout():
+    """showcase.json, re-read when it changes (Mod+Shift+F8 may save it on another screen)."""
+    global _saved
+    try:
+        mtime = os.stat(SAVED).st_mtime_ns
+        if _saved[0] != mtime:
+            with open(SAVED) as f:
+                _saved = (mtime, json.load(f))
+        return _saved[1]
+    except (OSError, ValueError):
+        return None
+
+
+def close_showcase(st, layout):
+    """Close the saved layout's windows that are still in its screen's area."""
+    if layout["screen"] not in nav.LAYOUT:
+        return
+    here = nav.LAYOUT.index(layout["screen"])
+    ours = {w["app_id"] for w in layout["windows"]}
+    for w in st["windows"]:
+        if w["app_id"] in ours and not w.get("is_widget") and nav.area(*w["position"])[1] == here:
+            nav.msg("close", "--id", w["id"])
+
+
+def locked():
+    return subprocess.run(["pgrep", "-x", "swaylock"], stdout=subprocess.DEVNULL).returncode == 0
+
+
+def follow():
+    """The saved screen unplugged for GONE_AFTER s: close its showcase. Plugged back in for
+    BACK_AFTER s: restore the layout (once unlocked: restoring moves the mouse and the view)."""
+    p = subprocess.Popen(["driftwm", "msg", "--json", "subscribe"], stdout=subprocess.PIPE)
+    current, screen, shown, since = None, None, None, None
+    for st in latest_states(p):
+        current = st or current
+        layout = saved_layout()
+        if not current or not layout:
+            continue
+        plugged = any(o["name"] == layout["screen"] for o in current["outputs"])
+        if layout["screen"] != screen:                          # start from the screen as it is
+            screen, shown, since = layout["screen"], plugged, None
+        if plugged == shown:
+            since = None
+            continue
+        now = time.monotonic()
+        if since is None:
+            since = now
+        if now - since < (BACK_AFTER if plugged else GONE_AFTER) or (plugged and locked()):
+            continue
+        if plugged:
+            restore(login=True)
+        else:
+            close_showcase(current, layout)
+        shown, since = plugged, None
+    sys.exit(p.wait())
+
+
 # ---------------------------------------------------------------- pane contents
 MAGENTA, CYAN, ICE, LIME, YELLOW, FG, DIM = ("e040fb", "00bcd4", "76e6f2", "69ff47",
                                              "ffd166", "e8e6ff", "8b8bc7")
@@ -327,5 +394,5 @@ def keys_pane():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"": restore, "save": save, "--login": lambda: restore(login=True),
+    {"": restore, "save": save, "--login": lambda: (restore(login=True), follow()), "follow": follow,
      "clock": clock_pane, "keys": keys_pane}.get(arg, lambda: sys.exit(__doc__))()

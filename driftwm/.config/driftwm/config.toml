@@ -19,7 +19,8 @@ autostart = [
     "swayidle -w timeout 600 'swaylock -f' before-sleep 'swaylock -f'",
     "wl-paste --watch cliphist store",
     # every screen is its own canvas: put each camera on its own area; then, when the big
-    # screen is connected, open the saved showcase layout on it (showcase.py; Mod+Shift+F8 saves)
+    # screen is connected, open the saved showcase layout on it (showcase.py; Mod+Shift+F8 saves).
+    # It keeps following that screen: unplugged, the showcase closes; plugged back, it reopens
     "~/.config/driftwm/arrange-cameras.sh && ~/.config/driftwm/showcase.py --login",
     # after closing a window, focus the closest one on the same screen
     "~/.config/driftwm/refocus.py",
