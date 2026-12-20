@@ -1,0 +1,8 @@
+#!/bin/sh
+# Lock the screen with hyprlock: Mod+Alt+L, and swayidle (idle timeout, before sleep).
+# Returns once the lock is up instead of when it's unlocked, like `swaylock -f` did:
+# swayidle -w waits for its commands, so before-sleep holds the suspend until the screen
+# is locked, and the idle timer isn't blocked while the screen stays locked.
+pgrep -x hyprlock >/dev/null && exit 0
+hyprlock >/dev/null 2>&1 &
+sleep 1

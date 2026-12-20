@@ -6,7 +6,9 @@ xdg-desktop-portal-gtk
 mate-polkit
 swaybg
 swayidle
-swaylock
+# lock screen: password or fingerprint (fprintd; enrol once with fprintd-enroll)
+hyprlock
+fprintd
 mako
 waybar
 wl-clipboard

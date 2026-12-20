@@ -16,7 +16,7 @@ autostart = [
     "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon",
     "waybar -c ~/.config/waybar/driftwm.jsonc",
     "mako",
-    "swayidle -w timeout 600 'swaylock -f' before-sleep 'swaylock -f'",
+    "swayidle -w timeout 600 '~/.local/bin/lock-screen' before-sleep '~/.local/bin/lock-screen'",
     "wl-paste --watch cliphist store",
     # every screen is its own canvas: put each camera on its own area; then, when the big
     # screen is connected, open the saved showcase layout on it (showcase.py; Mod+Shift+F8 saves).
@@ -114,7 +114,7 @@ position = [4480, 180]
 "mod+f8" = "spawn ~/.config/driftwm/showcase.py"          # the saved showcase layout, back on the big screen
 "mod+shift+f8" = "spawn ~/.config/driftwm/showcase.py save"   # save the big screen's windows as that layout
 "mod+f9" = "exec kitty --class clawd --title \"Claude usage\" clawd"   # Claude quotas + Clawd
-"mod+alt+l" = "spawn swaylock"
+"mod+alt+l" = "spawn ~/.local/bin/lock-screen"
 "mod+shift+a" = "close-window"
 
 # --- move around: arrows + jklm like i3 → nearest window on this screen, then on to the

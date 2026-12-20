@@ -1,6 +1,6 @@
 # dotfiles — synthwave rice
 
-Arch Linux · **niri** (scrollable-tiling Wayland) or **driftwm** (infinite 2D canvas) · waybar · kitty · rofi · mako · swaylock
+Arch Linux · **niri** (scrollable-tiling Wayland) or **driftwm** (infinite 2D canvas) · waybar · kitty · rofi · mako · hyprlock
 The old **i3 / polybar / picom** session is kept as a fallback (pick it at the LightDM login screen).
 
 ![The rice on driftwm: fastfetch, the now-playing player, Claude usage, the key cheat sheet, btop and yazi](screenshots/rice.png)
@@ -28,7 +28,7 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `fastfetch` | system info with the dithered portrait (kitty image protocol) |
 | `fish` | prompt and colors; `fastfetch` sized to the window (redrawn on resize; `fastfetch -w` watch mode keeps the portrait in place and drops lines in short windows); `ne` / `nee` open Emacs (quick window / IDE layout, see `dot-emacs`) |
 | `rofi` | launchers/applets (adi1090x); `launchers/type-6/synthwave.rasi` is the one bound to `Mod+D` |
-| `mako`, `swaylock` | notifications, lock screen |
+| `mako`, `hyprlock` | notifications, lock screen (`~/.local/bin/lock-screen`, `Mod+Alt+L`, after 10 min idle and before sleep): type the password or just touch the fingerprint reader, after enrolling a finger once with `fprintd-enroll` |
 | `wireplumber` | PipeWire session manager limited to video (audio stays on PulseAudio): needed for screen recording / sharing on Wayland (Kooha, OBS, browsers) through `xdg-desktop-portal-wlr` |
 | `portal` | `xdg-desktop-portal-wlr` config: pick the screen to record / share by clicking it (themed slurp) |
 | `nowplaying` | `~/.local/bin/nowplaying`: just the current track (cover, title, progress, keys) for spotify_player / Spotify via MPRIS — `Mod+F7`, or right-click the music pill. Also `music-ctl` (playerctl for the bar, nowplaying and media keys: wakes Spotify up when it has dropped an idle session — "no playback found" — and makes sure play/pause really happen, re-sending them when Spotify's rate limiting drops them) and `spotify-state` (one shared, rate-friendly playback query for the bar and nowplaying) |

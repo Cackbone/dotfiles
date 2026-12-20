@@ -295,7 +295,7 @@ def close_showcase(st, layout):
 
 
 def locked():
-    return subprocess.run(["pgrep", "-x", "swaylock"], stdout=subprocess.DEVNULL).returncode == 0
+    return subprocess.run(["pgrep", "-x", "hyprlock"], stdout=subprocess.DEVNULL).returncode == 0
 
 
 def follow():

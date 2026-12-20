@@ -149,7 +149,7 @@ spawn-at-startup "mako"
 // Spotify in the background (Connect device + MPRIS): nowplaying (Mod+F7), bar, media keys
 spawn-sh-at-startup "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon"
 spawn-sh-at-startup "swaybg -m fill -i ~/.local/share/wallpapers/night-city@2x.png"
-spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f'"
+spawn-sh-at-startup "swayidle -w timeout 600 '~/.local/bin/lock-screen' timeout 900 'niri msg action power-off-monitors' before-sleep '~/.local/bin/lock-screen'"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
 
 environment {
@@ -188,7 +188,7 @@ binds {
     Mod+E hotkey-overlay-title="Files (yazi)" { spawn "kitty" "--class" "yazi" "yazi"; }
     Mod+F5 { spawn "emacs"; }
     Mod+F7 hotkey-overlay-title="Now playing" { spawn "kitty" "--class" "nowplaying" "--title" "nowplaying" "nowplaying"; }
-    Mod+Alt+L hotkey-overlay-title="Lock screen" { spawn "swaylock"; }
+    Mod+Alt+L hotkey-overlay-title="Lock screen" { spawn-sh "~/.local/bin/lock-screen"; }
 
     // --- media / hardware keys ---
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }
