@@ -16,6 +16,8 @@ autostart = [
     "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon",
     "waybar -c ~/.config/waybar/driftwm.jsonc",
     "mako",
+    # password dialogs for polkit (fprintd-enroll, pkexec, mounting…): its autostart entry is MATE-only
+    "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1",
     "swayidle -w timeout 600 '~/.local/bin/lock-screen' before-sleep '~/.local/bin/lock-screen'",
     "wl-paste --watch cliphist store",
     # every screen is its own canvas: put each camera on its own area; then, when the big

@@ -146,6 +146,8 @@ window-rule {
 
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
+// password dialogs for polkit (fprintd-enroll, pkexec, mounting…): its autostart entry is MATE-only
+spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
 // Spotify in the background (Connect device + MPRIS): nowplaying (Mod+F7), bar, media keys
 spawn-sh-at-startup "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon"
 spawn-sh-at-startup "swaybg -m fill -i ~/.local/share/wallpapers/night-city@2x.png"
