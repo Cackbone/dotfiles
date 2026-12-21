@@ -1,0 +1,48 @@
+// Waybar for the AlephWM session: same bar as niri (config.jsonc + style.css), with the
+// compositor's own desktops (ext/workspaces) and windows (wlr/taskbar): no scripts.
+// Start: waybar -c ~/.config/waybar/alephwm.jsonc -s ~/.config/waybar/alephwm.css
+{
+  "include": ["~/.config/waybar/config.jsonc"],
+
+  "modules-left": ["custom/logo", "ext/workspaces", "wlr/taskbar"],
+
+  "custom/logo": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "alephwm msg action overview"
+  },
+
+  // this screen's desktops, by number; click to switch
+  "ext/workspaces": {
+    "format": "{name}",
+    "sort-by-number": true,
+    "on-click": "activate"
+  },
+
+  // the windows on this screen: click to focus, middle-click to close
+  // this screen's windows: one Nerd Font glyph each (by app id, unknown ones get a window
+  // glyph), joined into one pill like the desktops
+  "wlr/taskbar": {
+    "format": "{app_id}",
+    "tooltip-format": "{app_id} · {title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "rewrite": {
+      "(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM])": "\uf120",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM])$)(?:[yY][aA][zZ][iI])": "\uf07c",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI])$)(?:[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*)": "\uf269",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*)$)(?:[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*)": "\uf268",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*)$)(?:[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*)": "\uf1ff",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*)$)(?:[sS][pP][oO][tT][iI][fF][yY].*)": "\uf1bc",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*)$)(?:[eE][mM][aA][cC][sS].*)": "\ue632",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*)$)(?:[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*)": "\uf07c",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*)$)(?:[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*)": "\uf121",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*|[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*)$)(?:[sS][tT][eE][aA][mM].*)": "\uf1b6",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*|[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*|[sS][tT][eE][aA][mM].*)$)(?:[gG][iI][mM][pP].*)": "\uf338",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*|[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*|[sS][tT][eE][aA][mM].*|[gG][iI][mM][pP].*)$)(?:.*[tT][eE][lL][eE][gG][rR][aA][mM].*)": "\uf2c6",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*|[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*|[sS][tT][eE][aA][mM].*|[gG][iI][mM][pP].*|.*[tT][eE][lL][eE][gG][rR][aA][mM].*)$)(?:[eE][lL][eE][mM][eE][nN][tT].*|.*[mM][aA][tT][rR][iI][xX].*|.*[iI][aA][mM][bB].*)": "\uf086",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*|[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*|[sS][tT][eE][aA][mM].*|[gG][iI][mM][pP].*|.*[tT][eE][lL][eE][gG][rR][aA][mM].*|[eE][lL][eE][mM][eE][nN][tT].*|.*[mM][aA][tT][rR][iI][xX].*|.*[iI][aA][mM][bB].*)$)(?:.*[pP][aA][vV][uU][cC][oO][nN][tT][rR][oO][lL].*)": "\uf028",
+      "(?!(?:[kK][iI][tT][tT][yY]|.*[tT][eE][rR][mM].*|[aA][lL][aA][cC][rR][iI][tT][tT][yY]|[fF][oO][oO][tT]|[wW][eE][zZ][tT][eE][rR][mM]|[yY][aA][zZ][iI]|[fF][iI][rR][eE][fF][oO][xX].*|[lL][iI][bB][rR][eE][wW][oO][lL][fF].*|[cC][hH][rR][oO][mM][iI][uU][mM].*|.*[cC][hH][rR][oO][mM][eE].*|[dD][iI][sS][cC][oO][rR][dD].*|[vV][eE][sS][kK][tT][oO][pP].*|[wW][eE][bB][cC][oO][rR][dD].*|[sS][pP][oO][tT][iI][fF][yY].*|[eE][mM][aA][cC][sS].*|[tT][hH][uU][nN][aA][rR].*|.*[nN][aA][uU][tT][iI][lL][uU][sS].*|.*[fF][iI][lL][eE][sS].*|[cC][oO][dD][eE].*|.*[vV][sS][cC][oO][dD].*|[cC][uU][rR][sS][oO][rR].*|[sS][tT][eE][aA][mM].*|[gG][iI][mM][pP].*|.*[tT][eE][lL][eE][gG][rR][aA][mM].*|[eE][lL][eE][mM][eE][nN][tT].*|.*[mM][aA][tT][rR][iI][xX].*|.*[iI][aA][mM][bB].*|.*[pP][aA][vV][uU][cC][oO][nN][tT][rR][oO][lL].*)$).*": "\uf2d0"
+    }
+  }
+}

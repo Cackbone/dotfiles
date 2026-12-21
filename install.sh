@@ -12,8 +12,8 @@ fi
 PKGS=(
     # shared
     autostart fish fontconfig fonts gtk rofi wallpapers kitty fastfetch btop cava yazi nowplaying claude clawd chromium
-    # wayland / niri session
-    niri driftwm waybar mako hyprlock wireplumber portal
+    # wayland sessions: AlephWM (default), niri, driftwm
+    alephwm niri driftwm waybar mako hyprlock wireplumber portal
     # x11 / i3 session (fallback)
     i3 picom polybar background xfce4
 )

@@ -23,3 +23,15 @@ conf=/etc/lightdm/lightdm-gtk-greeter.conf
 [[ -f $conf && ! -f $conf.orig ]] && cp "$conf" "$conf.orig"
 install -Dm644 lightdm/lightdm-gtk-greeter.conf "$conf"
 echo "Greeter themed. It shows at next logout (original config saved as $conf.orig)."
+
+# AlephWM as the default session, once its login entry is installed (`sudo resources/install.sh`
+# in the AlephWM repo). LightDM preselects each user's last session, kept by AccountsService;
+# another one can still be picked at the login screen.
+user=${SUDO_USER:-}
+if [[ -n $user && -f /usr/share/wayland-sessions/alephwm.desktop ]]; then
+    busctl call org.freedesktop.Accounts "/org/freedesktop/Accounts/User$(id -u "$user")" \
+        org.freedesktop.Accounts.User SetXSession s alephwm
+    echo "Default session for $user: AlephWM."
+elif [[ -n $user ]]; then
+    echo "AlephWM's login entry isn't installed yet: the default session stays as it is."
+fi

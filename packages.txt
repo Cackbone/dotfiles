@@ -20,7 +20,8 @@ pavucontrol
 papirus-icon-theme
 tumbler
 ffmpegthumbnailer
-# driftwm session (2D canvas): driftwm itself is AUR (yay -S driftwm); screenshots
+# AlephWM / driftwm sessions (2D canvas): AlephWM is built from source
+# (github.com/Cackbone/alephwm), driftwm is AUR (yay -S driftwm); screenshots
 grim
 slurp
 # terminal & tools

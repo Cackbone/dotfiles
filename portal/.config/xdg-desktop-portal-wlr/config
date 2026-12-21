@@ -1,5 +1,5 @@
-# Screen recording / sharing on driftwm goes through xdg-desktop-portal-wlr (driftwm's
-# portals.conf picks it; niri uses its own). When an app (Kooha, OBS, a browser) asks to
+# Screen recording / sharing on AlephWM and driftwm goes through xdg-desktop-portal-wlr
+# (their portals.conf pick it; niri uses its own). When an app (Kooha, OBS, a browser) asks to
 # record, the screens dim and you click the one to share — slurp, in the rice's colours.
 # Esc cancels. Needs WirePlumber running (the `wireplumber` package) to deliver the video.
 [screencast]

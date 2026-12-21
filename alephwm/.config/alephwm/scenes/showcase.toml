@@ -1,0 +1,51 @@
+# The showcase on the big screen. It opens at login, closes when the screen stays
+# unplugged and opens again when it comes back. Mod+F8 puts it back in place (open panes
+# are moved, missing ones started), Mod+Shift+F8 saves the current layout here.
+output = "DP-1"
+desktop = 1
+anchor = "canvas"
+view = "fit"
+autoload = true
+when_output_gone = "close"
+
+[[window]]
+name = "fetch"
+app_id = "showcase-fetch"
+command = "kitty -o remember_window_size=no --class showcase-fetch fish -C 'sleep 1.5; fastfetch --dynamic-interval 300000'"
+rect = [-1385, -422, 1040, 420]
+
+[[window]]
+name = "yazi"
+app_id = "showcase-yazi"
+command = "kitty -o remember_window_size=no --class showcase-yazi -d ~/Documents/opensource/dotfiles yazi"
+rect = [-1245, 258, 1000, 424]
+
+[[window]]
+name = "keys"
+app_id = "showcase-keys"
+command = "kitty -o remember_window_size=no --class showcase-keys ~/.config/alephwm/showcase-panes.py keys"
+rect = [-225, -102, 640, 340]
+
+[[window]]
+name = "nowplaying"
+app_id = "nowplaying"
+command = "kitty -o remember_window_size=no --class nowplaying --title nowplaying nowplaying"
+rect = [-305, -422, 720, 300]
+
+[[window]]
+name = "clock"
+app_id = "showcase-clock"
+command = "kitty -o remember_window_size=no --class showcase-clock -o 'font_family=DSEG7 Classic' -o font_size=48 ~/.config/alephwm/showcase-panes.py clock"
+rect = [-225, -662, 600, 180]
+
+[[window]]
+name = "btop"
+app_id = "showcase-btop"
+command = "kitty -o remember_window_size=no --class showcase-btop btop"
+rect = [435, -362, 840, 900]
+
+[[window]]
+name = "clawd"
+app_id = "clawd"
+command = "kitty --class clawd --title 'Claude usage' clawd"
+rect = [565, -683, 820, 300]

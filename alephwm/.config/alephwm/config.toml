@@ -1,0 +1,191 @@
+# AlephWM: the same desk as the driftwm session, without its helper scripts.
+# Validate: alephwm --check-config    Reload: Mod+Shift+C
+# Built-in bindings stay unless overridden here (see `alephwm msg binds`).
+
+mod_key = "super"
+
+autostart = [
+    # Spotify in the background (Connect device + MPRIS), as in the driftwm session
+    "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon",
+    "swaybg -m fill -i ~/.local/share/wallpapers/night-city@2x.png",
+    "waybar -c ~/.config/waybar/alephwm.jsonc -s ~/.config/waybar/alephwm.css",
+    "mako",
+    "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1",
+    # lock after 10 min, screens off after 15, lock before sleeping
+    "swayidle -w timeout 600 '~/.local/bin/lock-screen' timeout 900 'alephwm msg action power-off-monitors' resume 'alephwm msg action power-on-monitors' before-sleep '~/.local/bin/lock-screen'",
+    "wl-paste --watch cliphist store",
+]
+
+[input.keyboard]
+layout = "fr"
+num_lock = true
+
+[input.trackpad]
+tap_to_click = true
+natural_scroll = true
+
+[focus]
+follows_mouse = true
+# closing a window focuses the one focused before it, on the same desktop
+on_close = "previous"
+
+[snap]
+gap = 14
+
+[hotplug]
+# an unplugged screen's desktops show up on another screen, and go home when it's back
+grace_seconds = 3
+when_output_gone = "adopt"
+
+[decorations]
+border_width = 3
+border_color = "#3b2a78"
+border_color_focused = "#e040fb"
+border_color_urgent = "#ff4f79"
+
+# same arrangement as the driftwm and niri sessions
+[[output]]
+name = "DP-1"
+position = [0, 0]
+
+[[output]]
+name = "HDMI-A-2"
+position = [2560, 180]
+
+[[output]]
+name = "eDP-1"
+scale = 1.25
+position = [4480, 180]
+
+# --- in a window of another session (alephwm started from a graphical session):
+#     Super still reaches AlephWM there, through the host's window rule
+[nested]
+mod_key = "super"
+host_output = "HDMI-A-2"
+# what the window starts: the wallpaper and the bar (the rest of the main autostart is
+# already running in the host session)
+autostart = [
+    "swaybg -m fill -i ~/.local/share/wallpapers/night-city@2x.png",
+    "waybar -c ~/.config/waybar/alephwm.jsonc -s ~/.config/waybar/alephwm.css",
+]
+
+# the screens' real sizes (in logical pixels): apps lay themselves out as on the real
+# screens, and the window shrinks the three together to fit
+[[nested.output]]
+name = "DP-1"
+size = [2560, 1440]
+
+[[nested.output]]
+name = "HDMI-A-2"
+size = [1920, 1080]
+
+[[nested.output]]
+name = "eDP-1"
+size = [1536, 864]
+scale = 1.25
+
+[bindings]
+# --- apps
+"mod+Return" = "spawn kitty"
+"mod+d" = "spawn rofi -show drun -theme ~/.config/rofi/launchers/type-6/synthwave.rasi"
+"mod+v" = "spawn cliphist list | rofi -dmenu -theme ~/.config/rofi/launchers/type-6/synthwave.rasi | cliphist decode | wl-copy"
+"mod+e" = "spawn kitty --class yazi yazi"
+"mod+F1" = "spawn firefox"
+"mod+F2" = "spawn discord"
+"mod+F3" = "spawn thunar"
+"mod+F5" = "spawn emacs"
+"mod+F7" = "spawn kitty --class nowplaying --title nowplaying nowplaying"
+"mod+F9" = "spawn kitty --class clawd --title \"Claude usage\" clawd"
+"mod+alt+l" = "spawn ~/.local/bin/lock-screen"
+"mod+shift+a" = "close"
+# Mod+Q closes too (built in); Mod+Shift+E quits (built in)
+"mod+ctrl+shift+q" = "quit"
+
+# --- move around: arrows (built in) and jklm; at a screen's edge, on to the next screen
+"mod+j" = "focus left"
+"mod+k" = "focus down"
+"mod+l" = "focus up"
+"mod+m" = "focus right"
+"mod+shift+j" = "move left"
+"mod+shift+k" = "move down"
+"mod+shift+l" = "move up"
+"mod+shift+m" = "move right"
+
+# --- the whole canvas (Mod+Tab is built in)
+"mod+o" = "overview"
+"mod+w" = "overview"
+"mod+agrave" = "zoom reset"
+"mod+z" = "zoom reset"
+# the canvas origin, and back
+"mod+a" = "home"
+# keep a window on screen while the canvas moves (Mod+P is the same)
+"mod+t" = "pin"
+# the showcase scene (scenes/showcase.toml): put it back; save the current layout as it
+"mod+F8" = "scene load showcase"
+"mod+shift+F8" = "scene save showcase"
+
+# --- window size: Mod+R = resize mode (built in, arrows; jklm below), Mod+G = fill (built in)
+"mod+shift+f" = "fit"
+
+# --- desktops 1-5 on the AZERTY number row, per screen; Mod+² = previous desktop
+"mod+ampersand" = "desktop 1"
+"mod+eacute" = "desktop 2"
+"mod+quotedbl" = "desktop 3"
+"mod+apostrophe" = "desktop 4"
+"mod+parenleft" = "desktop 5"
+"mod+shift+ampersand" = "send-to-desktop 1"
+"mod+shift+eacute" = "send-to-desktop 2"
+"mod+shift+quotedbl" = "send-to-desktop 3"
+"mod+shift+apostrophe" = "send-to-desktop 4"
+"mod+shift+parenleft" = "send-to-desktop 5"
+"mod+twosuperior" = "desktop back"
+
+# --- hardware keys (they work on the lock screen too)
+"XF86AudioRaiseVolume" = { action = "spawn pactl set-sink-volume @DEFAULT_SINK@ +5%", allow_when_locked = true, repeat = true }
+"XF86AudioLowerVolume" = { action = "spawn pactl set-sink-volume @DEFAULT_SINK@ -5%", allow_when_locked = true, repeat = true }
+"XF86AudioMute" = { action = "spawn pactl set-sink-mute @DEFAULT_SINK@ toggle", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn pactl set-source-mute @DEFAULT_SOURCE@ toggle", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn ~/.local/bin/music-ctl play-pause", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn ~/.local/bin/music-ctl next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn ~/.local/bin/music-ctl previous", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn ~/.local/bin/music-ctl play-pause", allow_when_locked = true }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl set +5%", allow_when_locked = true, repeat = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl set 5%-", allow_when_locked = true, repeat = true }
+
+# --- screenshots (grim + slurp): region → clipboard + ~/Pictures/Screenshots
+"Print" = "spawn mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp -d)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
+"mod+F4" = "spawn mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp -d)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
+"shift+Print" = "spawn grim - | wl-copy"
+
+[mode.resize]
+"j" = "resize -40 0"
+"m" = "resize 40 0"
+"l" = "resize 0 -40"
+"k" = "resize 0 40"
+"shift+j" = "resize -10 0"
+"shift+m" = "resize 10 0"
+"shift+l" = "resize 0 -10"
+"shift+k" = "resize 0 10"
+
+[[window_rule]]
+app_id = "/^(pavucontrol|org.pulseaudio.pavucontrol|nm-connection-editor)$/"
+size = [900, 600]
+
+[[window_rule]]
+title = "Picture-in-Picture"
+pinned = true
+
+[[window_rule]]
+app_id = "nowplaying"
+size = [760, 300]
+
+[[window_rule]]
+app_id = "clawd"
+size = [820, 300]
+
+# frosted bar: what's behind it is blurred, cut to its rounded corners
+[[layer_rule]]
+namespace = "waybar"
+blur = true
+corner_radius = 18
