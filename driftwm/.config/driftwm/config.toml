@@ -225,3 +225,10 @@ size = [760, 300]
 [[window_rules]]
 app_id = "clawd"
 size = [820, 300]
+
+# AlephWM under test (alephwm in a window): every key and mouse binding goes to it while
+# it has focus; click another window to come back
+[[window_rules]]
+app_id = "alephwm"
+pass_keys = true
+pass_mouse = true
