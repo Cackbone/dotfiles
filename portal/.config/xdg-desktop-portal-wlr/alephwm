@@ -1,0 +1,6 @@
+# Screen recording / sharing in AlephWM (read instead of `config` there): the screens dim,
+# click a window to share just that window, or empty space to share the whole screen.
+# Esc cancels. The chooser is ~/.config/alephwm/share-chooser.sh (themed slurp).
+[screencast]
+chooser_type = simple
+chooser_cmd = ~/.config/alephwm/share-chooser.sh

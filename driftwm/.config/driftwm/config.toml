@@ -11,14 +11,15 @@ window_placement = "auto"
 
 autostart = [
     # Spotify in the background (Connect device + MPRIS): control it with nowplaying (Mod+F7),
-    # the bar's music pill and the media keys. Its log skips the routine "handled a request"
-    # lines (the bar asks every 0.4 s)
-    "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon",
+    # the bar's music pill and the media keys. Starts once the internet is up (see the script)
+    "~/.local/bin/spotify-daemon",
     "waybar -c ~/.config/waybar/driftwm.jsonc",
     "mako",
     # password dialogs for polkit (fprintd-enroll, pkexec, mounting…): its autostart entry is MATE-only
     "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1",
-    "swayidle -w timeout 600 '~/.local/bin/lock-screen' before-sleep '~/.local/bin/lock-screen'",
+    # lock after 10 min idle, counting Claude Code's work as activity (after-claude); always
+    # lock before sleeping
+    "swayidle -w timeout 600 '~/.local/bin/after-claude 600 ~/.local/bin/lock-screen' resume '~/.local/bin/after-claude --cancel' before-sleep '~/.local/bin/lock-screen'",
     "wl-paste --watch cliphist store",
     # every screen is its own canvas: put each camera on its own area; then, when the big
     # screen is connected, open the saved showcase layout on it (showcase.py; Mod+Shift+F8 saves).

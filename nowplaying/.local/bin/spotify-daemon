@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Start spotify_player's daemon (Spotify Connect device + MPRIS) from the session autostart,
+# once the internet is really up. Started before that, it can't renew its Spotify login,
+# takes the failure for an expired login and waits for a sign-in in a browser that never
+# opens: no music pill, nowplaying or media keys until it's restarted. NetworkManager's
+# connectivity check says "full" once the internet answers (its CONNECTED_LOCAL state, which
+# `nm-online` waits for, can come minutes earlier).
+if command -v nmcli >/dev/null; then
+    until [[ $(nmcli -t networking connectivity 2>/dev/null) == full ]]; do sleep 3; done
+fi
+# its log skips the routine "handled a request" lines (the bar asks every 0.4 s)
+RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn exec spotify_player --daemon

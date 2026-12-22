@@ -32,8 +32,8 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `rofi` | launchers/applets (adi1090x); `launchers/type-6/synthwave.rasi` is the one bound to `Mod+D` |
 | `mako`, `hyprlock` | notifications, lock screen (`~/.local/bin/lock-screen`, `Mod+Alt+L`, after 10 min idle and before sleep): type the password or just touch the fingerprint reader, after enrolling a finger once with `fprintd-enroll` |
 | `wireplumber` | PipeWire session manager limited to video (audio stays on PulseAudio): needed for screen recording / sharing on Wayland (Kooha, OBS, browsers) through `xdg-desktop-portal-wlr` |
-| `portal` | `xdg-desktop-portal-wlr` config: pick the screen to record / share by clicking it (themed slurp); `alephwm-portals.conf`: the portals of the AlephWM session |
-| `nowplaying` | `~/.local/bin/nowplaying`: just the current track (cover, title, progress, keys) for spotify_player / Spotify via MPRIS — `Mod+F7`, or right-click the music pill. Also `music-ctl` (playerctl for the bar, nowplaying and media keys: wakes Spotify up when it has dropped an idle session — "no playback found" — and makes sure play/pause really happen, re-sending them when Spotify's rate limiting drops them) and `spotify-state` (one shared, rate-friendly playback query for the bar and nowplaying) |
+| `portal` | `xdg-desktop-portal-wlr` config: pick the screen to record / share by clicking it (themed slurp); `alephwm-portals.conf`: the portals of the AlephWM session; in AlephWM, `xdg-desktop-portal-wlr/alephwm` lets you click a window to share just that window, or empty space for the whole screen (`alephwm/.config/alephwm/share-chooser.sh`) |
+| `nowplaying` | `~/.local/bin/nowplaying`: just the current track (cover, title, progress, keys) for spotify_player / Spotify via MPRIS — `Mod+F7`, or right-click the music pill. Also `music-ctl` (playerctl for the bar, nowplaying and media keys: wakes Spotify up when it has dropped an idle session — "no playback found" — and makes sure play/pause really happen, re-sending them when Spotify's rate limiting drops them) `spotify-state` (one shared, rate-friendly playback query for the bar and nowplaying) and `spotify-daemon` (starts spotify_player's daemon at login once the internet is up: started earlier, it can't renew its Spotify login and sits waiting for a browser sign-in) |
 | `btop`, `cava` | synthwave themes |
 | `gtk` | GTK3/GTK4 synthwave colors on Adwaita-dark (Thunar, pavucontrol, file dialogs); icons: Papirus-Synthwave |
 | `yazi` | terminal file manager theme (`Mod+E`) |
@@ -43,7 +43,7 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `chromium` | `chromium-flags.conf`: video decoded by the Intel GPU (VA-API), AV1 off so YouTube sends VP9 (the GPU can't decode AV1) |
 | `lightdm` | login screen theme (GTK greeter), and AlephWM as the default session once it's installed: **not stowed**, install with `sudo lightdm/install.sh` |
 | `boot` | rEFInd boots Arch directly (hold a key for the menu) + Plymouth splash with the portrait: **not stowed**, `sudo boot/install.sh` |
-| `claude` | Claude Code theme (`/theme` → Synthwave) and status line (wrapping pills: model, folder, branch, context, 5-hour session; in Emacs only the model, the bars go to the Claude window's mode line). It also saves each session's quotas for `clawd` |
+| `claude` | Claude Code theme (`/theme` → Synthwave) and status line (wrapping pills: model, folder, branch, context, 5-hour session; in Emacs only the model, the bars go to the Claude window's mode line). It also saves each session's quotas for `clawd`, and each session's state (working / idle): `~/.local/bin/after-claude` uses it so Claude working counts as activity for the idle lock and screens-off timers (10 / 15 min after the last of your input and Claude's work; closing the lid always locks) |
 | `clawd` | `Mod+F9`: Claude plan usage (session, weekly, per-model, credits) with an animated Clawd, awake while a Claude Code session works (hooks in `claude/.claude/hooks/`) |
 | `wallpapers` | `~/.local/share/wallpapers`: background, 2× upscale, lock image, portrait |
 | `scripts/papirus-synthwave.sh` | builds `~/.local/share/icons/Papirus-Synthwave` (Papirus-Dark + magenta folders), run by `install.sh` |
@@ -88,7 +88,7 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `Alt+drag` / `Alt+right-drag` | move / resize a window |
 | `Mod+Return` / `Mod+D` / `Mod+E` / `Mod+V` | kitty / launcher / yazi / clipboard |
 | `Mod+F1` / `Mod+F2` / `Mod+F3` / `Mod+F5` | Firefox / Discord / Thunar / Emacs |
-| `Print`, `Mod+F4` / `Shift+Print` | region screenshot (saved to `~/Pictures/Screenshots` and copied) / all screens, copied |
+| `Print`, `Mod+F4` / `Ctrl+Print`, `Mod+Shift+F4` / `Shift+Print` | screenshot of a region / the focused window alone (saved to `~/Pictures/Screenshots` and copied) / all screens, copied |
 | `Mod+F7` / `Mod+F9` | now playing / Claude usage |
 | `Mod+F8` / `Mod+Shift+F8` | showcase on the big screen: open / save the current layout |
 | media keys | play/pause, next, previous (`music-ctl`), volume (`pactl`), brightness (`brightnessctl`) |

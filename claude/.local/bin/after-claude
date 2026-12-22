@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Claude Code working counts as activity for the idle timers: swayidle runs its idle actions
+# (lock, screens off) through this.
+#   after-claude <seconds> <command…>   run the command now, unless a Claude session is working:
+#                                       then once Claude has been quiet for <seconds>
+#   after-claude --cancel               drop the commands still waiting (swayidle `resume`:
+#                                       you're back, and the idle timers start over)
+# So the screen locks 10 min after the last of your input and Claude's work. The lock
+# before sleep doesn't go through this: closing the lid always locks.
+#
+# Claude's state comes from ~/.claude/hooks/clawd-state.sh ($XDG_RUNTIME_DIR/clawd/<session>
+# = "<state> <claude pid>"). A session counts as working only while its process is alive and
+# its last event is under 30 min old: interrupting Claude (Esc) fires no hook, so it would
+# otherwise stay "working" until the next prompt and the screen would never lock.
+set -u
+STATE=${XDG_RUNTIME_DIR:-/tmp}/clawd
+WAIT=${XDG_RUNTIME_DIR:-/tmp}/after-claude        # one file per waiting command, named by pid
+STALE=1800                                        # s without an event: treat as interrupted
+
+working() {
+    local f s pid now
+    now=$(date +%s)
+    for f in "$STATE"/*; do
+        [[ -f $f ]] && read -r s pid < "$f" || continue
+        [[ $s == working && -d /proc/$pid ]] || continue
+        (( now - $(stat -c %Y "$f") < STALE )) && return 0
+    done
+    return 1
+}
+
+if [[ ${1:-} == --cancel ]]; then
+    for f in "$WAIT"/*; do
+        [[ -f $f ]] || continue
+        kill "${f##*/}" 2>/dev/null
+        rm -f "$f"
+    done
+    exit 0
+fi
+[[ ${1:-} =~ ^[0-9]+$ && $# -ge 2 ]] || { sed -n '4,7s/^# \{0,1\}//p' "$0" >&2; exit 2; }
+delay=$1; shift
+
+working || exec "$@"
+mkdir -p "$WAIT"
+(
+    quiet=0
+    while (( quiet < delay )); do
+        sleep 5
+        if working; then quiet=0; else quiet=$(( quiet + 5 )); fi
+    done
+    rm -f "$WAIT/$BASHPID"
+    exec "$@"
+) </dev/null >/dev/null 2>&1 &
+: > "$WAIT/$!"

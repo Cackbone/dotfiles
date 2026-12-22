@@ -5,14 +5,15 @@
 mod_key = "super"
 
 autostart = [
-    # Spotify in the background (Connect device + MPRIS), as in the driftwm session
-    "RUST_LOG=spotify_player=info,librespot=info,spotify_player::cli=warn spotify_player --daemon",
+    # Spotify in the background (Connect device + MPRIS), once the internet is up
+    "~/.local/bin/spotify-daemon",
     "swaybg -m fill -i ~/.local/share/wallpapers/night-city@2x.png",
     "waybar -c ~/.config/waybar/alephwm.jsonc -s ~/.config/waybar/alephwm.css",
     "mako",
     "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1",
-    # lock after 10 min, screens off after 15, lock before sleeping
-    "swayidle -w timeout 600 '~/.local/bin/lock-screen' timeout 900 'alephwm msg action power-off-monitors' resume 'alephwm msg action power-on-monitors' before-sleep '~/.local/bin/lock-screen'",
+    # lock after 10 min, screens off after 15, counting Claude Code's work as activity
+    # (after-claude); lock before sleeping
+    "swayidle -w timeout 600 '~/.local/bin/after-claude 600 ~/.local/bin/lock-screen' resume '~/.local/bin/after-claude --cancel' timeout 900 '~/.local/bin/after-claude 900 alephwm msg action power-off-monitors' resume '~/.local/bin/after-claude --cancel; alephwm msg action power-on-monitors' before-sleep '~/.local/bin/lock-screen'",
     "wl-paste --watch cliphist store",
 ]
 
@@ -157,6 +158,9 @@ scale = 1.25
 "Print" = "spawn mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp -d)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
 "mod+F4" = "spawn mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp -d)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
 "shift+Print" = "spawn grim - | wl-copy"
+# the focused window alone, even partly covered or off screen: saved and copied
+"ctrl+Print" = "spawn mkdir -p ~/Pictures/Screenshots && grim -T \"$(alephwm msg focused | jq -r .focused.identifier)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
+"mod+shift+F4" = "spawn mkdir -p ~/Pictures/Screenshots && grim -T \"$(alephwm msg focused | jq -r .focused.identifier)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
 
 [mode.resize]
 "j" = "resize -40 0"
