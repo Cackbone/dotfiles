@@ -116,6 +116,14 @@ window#waybar.empty #window { color: @dim; }
 }
 #custom-eq.paused { color: @dim; }
 #custom-eq.remote { color: @ice; }          /* playing on another device: its icon */
+/* the player is up with no track loaded: Spotify's icon on its own (a click resumes) */
+#custom-eq.idle {
+  color: @dim;
+  border-left-width: 1px;
+  border-right-width: 1px;
+  border-radius: 14px;
+  padding: 0 12px;
+}
 /* right end: the text */
 #music #custom-music {
   border-left-width: 0;

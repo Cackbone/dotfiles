@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # waybar: a small monochrome live equalizer (cava, 4 bars) while music plays, the pause icon
-# when paused, nothing when idle; while it plays on another device (phone…), that device's
+# when paused, Spotify's icon when the player is up with no track loaded (a click resumes the
+# last one), nothing without a player; while it plays on another device (phone…), that device's
 # icon instead (there's nothing to hear here). One JSON line per frame (~25/s). Play/pause comes from
 # spotify_player directly when it runs (its MPRIS state lags 2-3 s), else MPRIS.
 # waybar forwards its refresh signals (RTMIN+8 desktops, RTMIN+9 cover) to running
@@ -9,6 +10,7 @@ trap '' RTMIN+8 RTMIN+9
 set -u
 PLAYERS=spotify_player,spotify,%any
 BLOCKS=(▁ ▂ ▃ ▄ ▅ ▆ ▇ █)
+IDLE=$'\uf1bc'
 PAUSE=$''
 CFG=${XDG_RUNTIME_DIR:-/tmp}/waybar-eq-cava.cfg
 cat > "$CFG" <<'CFG'
@@ -44,9 +46,9 @@ poll() {
         status=$st                                # one query; the device's icon only when it isn't this one
         [[ -n $dn && $dn != spotify-player ]] && remote=$("$HOME/.local/bin/spotify-state" --device | cut -f1)
     else
-        # a player with no track loaded (Spotify's daemon just started) says Playing: idle
+        # a player with no track loaded (Spotify's daemon after a restart) says Playing: idle
         IFS=$'\t' read -r status t < <(playerctl -p "$PLAYERS" metadata --format $'{{status}}\t{{title}}' 2>/dev/null)
-        [[ -n ${t:-} ]] || status=""
+        [[ -n $status && -z ${t:-} ]] && status=Idle
     fi
 }
 while :; do
@@ -71,6 +73,7 @@ while :; do
             # spacing between the bars so they read as four bars, not one block
             out="{\"text\": \"<span letter_spacing='2400'>$bars</span>\", \"class\": \"playing\"}" ;;
         Paused)  out="{\"text\": \"$PAUSE\", \"class\": \"paused\"}" ;;
+        Idle)    out="{\"text\": \"$IDLE\", \"class\": \"idle\"}" ;;
         *)       out='{"text": ""}' ;;
     esac
     [[ $out != "$last" ]] && { printf '%s\n' "$out"; last=$out; }
