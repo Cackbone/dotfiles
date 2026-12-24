@@ -22,7 +22,8 @@ while :; do
         IFS=$'\t' read -r s t a < <(playerctl -p "$PLAYERS" metadata --format $'{{status}}\t{{title}}\t{{artist}}' 2>/dev/null)
     fi
     [[ ${t:-} != "$title" ]] && { title=${t:-}; pkill -RTMIN+9 -x waybar; }   # new track: refresh cover
-    if [[ -z ${s:-} || $s == Stopped ]]; then
+    # a player with no track loaded (Spotify's daemon just started) says Playing: idle too
+    if [[ -z ${s:-} || $s == Stopped || -z ${t:-} ]]; then
         out='{"text": ""}'
     else
         cut_to "${t:-}" $TITLE_LEN; esc "$REPLY"; et=$REPLY

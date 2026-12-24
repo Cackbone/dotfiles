@@ -101,6 +101,8 @@ window#waybar.empty #window { color: @dim; }
   padding: 0 2px 0 6px;
   margin: 5px 0;
 }
+/* no cover (nothing playing): its rounded end would stay behind on its own */
+#image.cover.empty { padding: 0; margin: 0; border: none; background: none; box-shadow: none; }
 /* middle: the equalizer, a segment of the same pill */
 #custom-eq {
   background: alpha(@pill, 0.45);

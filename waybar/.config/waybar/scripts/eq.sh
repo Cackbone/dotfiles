@@ -44,7 +44,9 @@ poll() {
         status=$st                                # one query; the device's icon only when it isn't this one
         [[ -n $dn && $dn != spotify-player ]] && remote=$("$HOME/.local/bin/spotify-state" --device | cut -f1)
     else
-        status=$(playerctl -p "$PLAYERS" status 2>/dev/null)
+        # a player with no track loaded (Spotify's daemon just started) says Playing: idle
+        IFS=$'\t' read -r status t < <(playerctl -p "$PLAYERS" metadata --format $'{{status}}\t{{title}}' 2>/dev/null)
+        [[ -n ${t:-} ]] || status=""
     fi
 }
 while :; do

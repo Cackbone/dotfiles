@@ -1,5 +1,5 @@
-/* The AlephWM bar: the shared style, plus the taskbar's window glyphs as one pill (the
-   same look as the desktops: segments of one box, rounded ends, a lone one a small
+/* The AlephWM bar: the shared style, plus the desktops and the taskbar's window glyphs as
+   pills (the same look as the driftwm bar's: segments of one box, rounded ends, a lone one a small
    rounded square, the focused one highlighted). */
 @import "style.css";
 
@@ -36,3 +36,44 @@
 }
 #taskbar button.active:only-child { background-image: none; border-color: alpha(@cyan, 0.5); }
 #taskbar button:hover { color: @fg; }
+/* a button packs its glyph at its left edge: give the glyph the button's whole width so it
+   sits in the middle */
+#taskbar button label { min-width: 34px; }
+#taskbar button:only-child label { min-width: 26px; }
+
+/* the desktops: the same pill as the windows (one desktop: a small rounded square on its own) */
+#workspaces { background: none; border: none; box-shadow: none; padding: 0; margin: 0; }
+#workspaces button {
+  color: @dim;
+  padding: 0;
+  min-width: 34px;
+  min-height: 34px;
+  margin: 5px 0;
+  background: alpha(@pill, 0.45);
+  border: 1px solid alpha(@fg, 0.10);
+  border-left-width: 0;
+  border-right-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#workspaces button:first-child { border-radius: 18px 0 0 18px; border-left-width: 1px; }
+#workspaces button:last-child { border-radius: 0 18px 18px 0; border-right-width: 1px; }
+#workspaces button:only-child {
+  min-width: 26px;
+  min-height: 26px;
+  margin: 10px 0;
+  border-width: 1px;
+  border-radius: 9px;
+}
+#workspaces button.active {
+  color: @ice;
+  box-shadow: none;
+  background-color: alpha(@pill, 0.45);
+  background-image: url("active.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 26px 26px;
+}
+#workspaces button.active:only-child { background-image: none; border-color: alpha(@cyan, 0.5); }
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover { color: @fg; background-color: alpha(@pill, 0.45); }

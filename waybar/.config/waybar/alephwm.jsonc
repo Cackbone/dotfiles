@@ -7,7 +7,7 @@
   "modules-left": ["custom/logo", "ext/workspaces", "wlr/taskbar"],
 
   "custom/logo": {
-    "format": "",
+    "format": "\uf303",
     "tooltip": false,
     "on-click": "alephwm msg action overview"
   },
