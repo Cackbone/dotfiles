@@ -10,7 +10,7 @@ PLAYERS=spotify_player,spotify,%any
 TITLE_LEN=28 ARTIST_LEN=30
 esc() { local s=${1//&/&amp;}; s=${s//</&lt;}; s=${s//>/&gt;}; REPLY=$s; }   # pango-safe
 cut_to() { local s=$1; (( ${#s} > $2 )) && s="${s:0:$2-1}…"; REPLY=$s; }
-title="" last=""
+title="" last="" woke=-600
 while :; do
     s="" t="" a="" dev=""
     if pgrep -x spotify_player >/dev/null && json=$("$HOME/.local/bin/spotify-state") \
@@ -22,7 +22,11 @@ while :; do
         IFS=$'\t' read -r s t a < <(playerctl -p "$PLAYERS" metadata --format $'{{status}}\t{{title}}\t{{artist}}' 2>/dev/null)
     fi
     [[ ${t:-} != "$title" ]] && { title=${t:-}; pkill -RTMIN+9 -x waybar; }   # new track: refresh cover
-    # a player with no track loaded (Spotify's daemon just started) says Playing: idle too
+    # a player with no track loaded (Spotify's daemon after a restart) says Playing: idle too,
+    # and Spotify is asked to restore the last track (paused), which then shows like any other
+    if [[ -n ${s:-} && -z ${t:-} ]] && (( SECONDS - woke >= 600 )); then
+        woke=$SECONDS; "$HOME/.local/bin/spotify-state" --wake >/dev/null 2>&1 &
+    fi
     if [[ -z ${s:-} || $s == Stopped || -z ${t:-} ]]; then
         out='{"text": ""}'
     else

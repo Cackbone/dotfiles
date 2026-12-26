@@ -8,6 +8,10 @@
 #   spotify-state --ready   exit status only: is the player up and taking commands?
 #   spotify-state --device  "<icon>\t<name>" of the device playing when it isn't this computer
 #                           (phone, another computer…), else nothing
+#   spotify-state --wake    nothing loaded anywhere (after a restart, or a long pause): hand the
+#                           playback back to spotify_player, as a click on the bar does, so
+#                           Spotify restores the last track, paused. At most every 10 min.
+#                           A daemon whose link to Spotify died is restarted first.
 # Output: the playback JSON, or nothing when nothing is playing (exit 0). Exit 1: no player;
 # exit 2: no answer (Spotify rate limiting, daemon busy) — then nobody asks again for 10 s:
 # the daemon holds rate-limited requests and retries them, so asking more piles them up and
@@ -27,6 +31,29 @@ mapfile -d '' args 2>/dev/null < "/proc/${owner#pid=}/cmdline" || exit 1
 [[ ${args[0]##*/} == spotify_player ]] || exit 1
 [[ ${args[1]:-} =~ ^(get|playback|connect|like|authenticate|playlist|generate|search|features|lyrics)$ ]] && exit 1
 [[ ${1:-} == --ready ]] && exit 0
+if [[ ${1:-} == --wake ]]; then
+    W=${XDG_RUNTIME_DIR:-/tmp}/spotify-wake
+    [[ -f $W ]] && (( $(date +%s) - $(stat -c %Y "$W") < 600 )) && exit 0
+    touch "$W"
+    # its link to Spotify died (it stays up, but Spotify lists no device for it and nothing
+    # can play there): restart the daemon as the session does at login, and wait for its device
+    has_local() { jq -e --arg n "$LOCAL" 'any(.[]?; .name == $n)' >/dev/null 2>&1 <<<"$1"; }
+    devs=$(timeout 10 spotify_player get key devices 2>/dev/null) || devs=""
+    if [[ ${args[1]:-} == --daemon && $devs == \[*\] ]] && ! has_local "$devs"; then
+        kill "${owner#pid=}" 2>/dev/null
+        for _ in {1..20}; do kill -0 "${owner#pid=}" 2>/dev/null || break; sleep 0.5; done
+        setsid -f "$HOME/.local/bin/spotify-daemon" >/dev/null 2>&1 </dev/null
+        for _ in {1..40}; do
+            sleep 1
+            "$0" --ready || continue                     # never ask before its socket is up
+            has_local "$(timeout 10 spotify_player get key devices 2>/dev/null)" && break
+        done
+    fi
+    pb=$("$0" --fresh) || exit 0                         # no clear answer: leave it
+    [[ -z $pb ]] || exit 0                               # something is loaded (here or elsewhere)
+    timeout 10 spotify_player connect --name "$LOCAL" >/dev/null 2>&1
+    exit 0
+fi
 if [[ ${1:-} == --device ]]; then
     json=$("$0") || exit $?
     IFS=$'\t' read -r type name < <(jq -r '.device // empty | [.type, .name] | join("\t")' <<<"$json" 2>/dev/null)
