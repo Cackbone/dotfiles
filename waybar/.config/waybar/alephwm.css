@@ -1,5 +1,5 @@
 /* The AlephWM bar: the shared style, plus the desktops and the taskbar's window glyphs as
-   pills (the same look as the driftwm bar's: segments of one box, rounded ends, a lone one a small
+   pills (segments of one box, rounded ends, a lone one a small
    rounded square, the focused one highlighted). */
 @import "style.css";
 

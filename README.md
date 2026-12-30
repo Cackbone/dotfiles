@@ -1,12 +1,12 @@
 # dotfiles — synthwave rice
 
 Arch Linux · **[AlephWM](https://github.com/Cackbone/alephwm)** (my own Wayland compositor: every screen is an infinite, zoomable canvas) · waybar · kitty · rofi · mako · hyprlock
-AlephWM is the default session. **niri** (scrollable tiling), **driftwm** (2D canvas, what AlephWM replaces) and the
+AlephWM is the default session. **niri** (scrollable tiling) and the
 old **i3 / polybar / picom** session stay as fallbacks: pick one at the LightDM login screen.
 
-![The rice on driftwm: fastfetch, the now-playing player, Claude usage, the key cheat sheet, btop and yazi](screenshots/rice.png)
+![The rice: fastfetch, the now-playing player, Claude usage, the key cheat sheet, btop and yazi](screenshots/rice.png)
 
-*The big screen: the showcase layout (`Mod+F8`, taken on driftwm; AlephWM opens the same layout as a scene) — fastfetch, now playing, Claude usage, the key cheat sheet, btop and yazi over the night-city wallpaper.*
+*The big screen: the showcase scene (`Mod+F8`) — fastfetch, now playing, Claude usage, the key cheat sheet, btop and yazi over the night-city wallpaper.*
 
 ## Install
 
@@ -22,10 +22,9 @@ so editing the live config *is* editing the repo; `git status` shows what change
 
 | Package | What |
 |---|---|
-| `alephwm` | the default session: [AlephWM](https://github.com/Cackbone/alephwm), built from source (in its repo: `cargo install --locked --path crates/alephwm`, then `sudo resources/install.sh` for the login entry). Each screen has its own desktops 1–5, each an infinite canvas; same keys as niri and driftwm, with no helper scripts. `config.toml`: keys, screens, autostart, window rules (`alephwm --check-config`; `Mod+Shift+C` reloads). `scenes/showcase.toml`: the showcase as a scene — `Mod+F8` opens it on the big screen, `Mod+Shift+F8` saves the current layout into it; it opens at login when that screen is connected, closes when it's unplugged and comes back with it. `showcase-panes.py`: its clock and key cheat sheet panes. `[nested]`: when AlephWM is started from another session, it runs in a window there with the three screens side by side (for trying changes) |
+| `alephwm` | the default session: [AlephWM](https://github.com/Cackbone/alephwm), built from source (in its repo: `cargo install --locked --path crates/alephwm`, then `sudo resources/install.sh` for the login entry). Each screen has its own desktops 1–5, each an infinite canvas; same keys as niri. `config.toml`: keys, screens, autostart, window rules (`alephwm --check-config`; `Mod+Shift+C` reloads). `scenes/showcase.toml`: the showcase as a scene — `Mod+F8` opens it on the big screen, `Mod+Shift+F8` saves the current layout into it; it opens at login when that screen is connected, closes when it's unplugged and comes back with it. `showcase-panes.py`: its clock and key cheat sheet panes. `[nested]`: when AlephWM is started from another session, it runs in a window there with the three screens side by side (for trying changes) |
 | `niri` | compositor, keybinds (AZERTY, same jklm as i3), outputs, window rules |
-| `driftwm` | the previous 2D canvas session, kept as a fallback (AUR `driftwm`): same keys, colors, bar and wallpaper as niri; `driftwm --check-config`. Each screen is its own canvas (its own far-apart area). Helpers in `.config/driftwm/`: `arrange-cameras.sh` (screen areas, at login), `desktop.sh` (desktops 1–5 per screen), `nav.py` (Mod+arrows, on to the next screen at the edge), `refocus.py` (after a close, centre the closest window on that screen), `guard.py` (a screen pulled into another's area by Alt-Tab, the taskbar or a focus request goes back, and the mouse moves to the window's own screen instead: no mirrored screens), `bar-events.py` (refreshes the bar's desktop and window pills, which show only this screen's existing desktops and the windows of its current one), `showcase.py` (a showcase of windows on the big screen — fastfetch, btop, yazi, clock, keys, player, Claude usage: arrange them, `Mod+Shift+F8` saves the layout to `showcase.json` (positions, sizes, the screen's view and zoom), `Mod+F8` puts it back, and it opens by itself at login when that screen is connected; it closes when that screen is unplugged for 10 s — out of view, its programs would keep running — and comes back with it) |
-| `waybar` | floating pill bar (`alephwm.jsonc`/`alephwm.css` for AlephWM: its own desktops and window list, the window glyphs as `rewrite` rules, frosted by AlephWM's blur; `driftwm.jsonc` for driftwm): per-screen desktop and window pills, a music pill (cover, live equalizer — or the icon of the device Spotify plays on — title / artist; click: play/pause, right-click: `nowplaying`, scroll: next/previous), DSEG7 clock; the Arch button is an overview of that screen |
+| `waybar` | floating pill bar (`alephwm.jsonc`/`alephwm.css` for AlephWM: its own desktops and window list, the window glyphs as `rewrite` rules, frosted by AlephWM's blur): per-screen desktop and window pills, a music pill (cover, live equalizer — or the icon of the device Spotify plays on — title / artist; click: play/pause, right-click: `nowplaying`, scroll: next/previous), DSEG7 clock; the Arch button is an overview of that screen |
 | `kitty` | terminal + `synthwave.conf` palette |
 | `fastfetch` | system info with the dithered portrait (kitty image protocol) |
 | `fish` | prompt and colors; `fastfetch` sized to the window (redrawn on resize; `fastfetch -w` watch mode keeps the portrait in place and drops lines in short windows); `ne` / `nee` open Emacs (quick window / IDE layout, see `dot-emacs`) |
@@ -33,7 +32,7 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `mako`, `hyprlock` | notifications, lock screen (`~/.local/bin/lock-screen`, `Mod+Alt+L`, after 10 min idle and before sleep): type the password or just touch the fingerprint reader, after enrolling a finger once with `fprintd-enroll` |
 | `wireplumber` | PipeWire session manager limited to video (audio stays on PulseAudio): needed for screen recording / sharing on Wayland (Kooha, OBS, browsers) through `xdg-desktop-portal-wlr` |
 | `portal` | `xdg-desktop-portal-wlr` config: pick the screen to record / share by clicking it (themed slurp); `alephwm-portals.conf`: the portals of the AlephWM session; in AlephWM, `xdg-desktop-portal-wlr/alephwm` lets you click a window to share just that window, or empty space for the whole screen (`alephwm/.config/alephwm/share-chooser.sh`) |
-| `nowplaying` | `~/.local/bin/nowplaying`: just the current track (cover, title, progress, keys) for spotify_player / Spotify via MPRIS — `Mod+F7`, or right-click the music pill. Also `music-ctl` (playerctl for the bar, nowplaying and media keys: wakes Spotify up when it has dropped an idle session — "no playback found" — and makes sure play/pause really happen, re-sending them when Spotify's rate limiting drops them) `spotify-state` (one shared, rate-friendly playback query for the bar and nowplaying) and `spotify-daemon` (starts spotify_player's daemon at login once the internet is up: started earlier, it can't renew its Spotify login and sits waiting for a browser sign-in) |
+| `nowplaying` | `~/.local/bin/nowplaying`: just the current track (cover, title, progress, keys) for spotify_player / Spotify via MPRIS — `Mod+F7`, or right-click the music pill. Also `music-ctl` (playerctl for the bar, nowplaying and media keys: wakes Spotify up when it has dropped an idle session — "no playback found" — and makes sure play/pause really happen, re-sending them when Spotify's rate limiting drops them), `spotify-state` (one shared, rate-friendly playback query for the bar and nowplaying) and `spotify-daemon` (starts spotify_player's daemon at login once the internet is up: started earlier, it can't renew its Spotify login and sits waiting for a browser sign-in) |
 | `btop`, `cava` | synthwave themes |
 | `gtk` | GTK3/GTK4 synthwave colors on Adwaita-dark (Thunar, pavucontrol, file dialogs); icons: Papirus-Synthwave |
 | `yazi` | terminal file manager theme (`Mod+E`) |
@@ -69,7 +68,7 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `Mod+Alt+L` | lock |
 | `Mod+Shift+,` | cheat sheet of all binds |
 
-## Keys (AlephWM; driftwm has the same through its helper scripts)
+## Keys (AlephWM)
 
 | Keys | Action |
 |---|---|

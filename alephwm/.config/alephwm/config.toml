@@ -1,4 +1,4 @@
-# AlephWM: the same desk as the driftwm session, without its helper scripts.
+# AlephWM, the default session: desktops, navigation, resize mode and refocusing are built in.
 # Validate: alephwm --check-config    Reload: Mod+Shift+C
 # Built-in bindings stay unless overridden here (see `alephwm msg binds`).
 
