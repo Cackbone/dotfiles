@@ -1,8 +1,8 @@
 # dotfiles — synthwave rice
 
 Arch Linux · **[AlephWM](https://github.com/Cackbone/alephwm)** (my own Wayland compositor: every screen is an infinite, zoomable canvas) · waybar · kitty · rofi · mako · hyprlock
-AlephWM is the default session. **niri** (scrollable tiling) and the
-old **i3 / polybar / picom** session stay as fallbacks: pick one at the LightDM login screen.
+AlephWM is the default session; niri and the old i3 / polybar / picom session stay as fallbacks at the
+LightDM login screen.
 
 ![The rice: fastfetch, the now-playing player, Claude usage, the key cheat sheet, btop and yazi](screenshots/rice.png)
 
@@ -17,13 +17,12 @@ cd dotfiles
 ```
 
 Every directory at the top level is a [GNU Stow](https://www.gnu.org/software/stow/) package that mirrors `$HOME`
-(`niri/.config/niri/config.kdl` → `~/.config/niri/config.kdl`). Files in `~/.config` are symlinks into this repo,
+(`alephwm/.config/alephwm/config.toml` → `~/.config/alephwm/config.toml`). Files in `~/.config` are symlinks into this repo,
 so editing the live config *is* editing the repo; `git status` shows what changed.
 
 | Package | What |
 |---|---|
-| `alephwm` | the default session: [AlephWM](https://github.com/Cackbone/alephwm), built from source (in its repo: `cargo install --locked --path crates/alephwm`, then `sudo resources/install.sh` for the login entry). Each screen has its own desktops 1–5, each an infinite canvas; same keys as niri. `config.toml`: keys, screens, autostart, window rules (`alephwm --check-config`; `Mod+Shift+C` reloads). `scenes/showcase.toml`: the showcase as a scene — `Mod+F8` opens it on the big screen, `Mod+Shift+F8` saves the current layout into it; it opens at login when that screen is connected, closes when it's unplugged and comes back with it. `showcase-panes.py`: its clock and key cheat sheet panes. `[nested]`: when AlephWM is started from another session, it runs in a window there with the three screens side by side (for trying changes) |
-| `niri` | compositor, keybinds (AZERTY, same jklm as i3), outputs, window rules |
+| `alephwm` | the default session: [AlephWM](https://github.com/Cackbone/alephwm), built from source (in its repo: `cargo install --locked --path crates/alephwm`, then `sudo resources/install.sh` for the login entry). Each screen has its own desktops 1–5, each an infinite canvas (keys below). `config.toml`: keys, screens, autostart, window rules (`alephwm --check-config`; `Mod+Shift+C` reloads). `scenes/showcase.toml`: the showcase as a scene — `Mod+F8` opens it on the big screen, `Mod+Shift+F8` saves the current layout into it; it opens at login when that screen is connected, closes when it's unplugged and comes back with it. `showcase-panes.py`: its clock and key cheat sheet panes. `[nested]`: when AlephWM is started from another session, it runs in a window there with the three screens side by side (for trying changes) |
 | `waybar` | floating pill bar (`alephwm.jsonc`/`alephwm.css` for AlephWM: its own desktops and window list, the window glyphs as `rewrite` rules, frosted by AlephWM's blur): per-screen desktop and window pills, a music pill (cover, live equalizer — or the icon of the device Spotify plays on — title / artist; click: play/pause, right-click: `nowplaying`, scroll: next/previous), DSEG7 clock; the Arch button is an overview of that screen |
 | `kitty` | terminal + `synthwave.conf` palette |
 | `fastfetch` | system info with the dithered portrait (kitty image protocol) |
@@ -48,27 +47,10 @@ so editing the live config *is* editing the repo; `git status` shows what change
 | `scripts/papirus-synthwave.sh` | builds `~/.local/share/icons/Papirus-Synthwave` (Papirus-Dark + magenta folders), run by `install.sh` |
 | `dot-emacs` | submodule: the Emacs config ([camron](https://github.com/Cackbone/camron-theme) theme, treemacs on `F8`, Claude Code on `F9`, `nee` = IDE layout), linked by `install.sh` (`init.el`, `README.org` → `~/.emacs.d/config.org`, `camron-theme.el`) |
 | `autostart` | hides nm-applet and picom's XDG autostart entries in the Wayland sessions |
+| `niri` | fallback Wayland session (scrollable tiling) |
 | `i3`, `polybar`, `picom`, `background`, `xfce4` | X11 fallback session |
 
-## Keys (niri)
-
-| Keys | Action |
-|---|---|
-| `Mod+Tab` / `Mod+O` | overview (zoom out over the canvas) |
-| `Mod+J/M`, `Mod+←/→` | focus column left / right |
-| `Mod+K/L`, `Mod+↓/↑` | focus window down / up in column |
-| `Mod+Shift+…` | move instead of focus |
-| `Mod+& é " ' ( - è _ ç` | workspace 1–9 (`+Shift` to send the column) |
-| `Mod+R` / `Mod+F` / `Mod+Shift+F` | cycle width / maximize column / fullscreen |
-| `Mod+,` / `Mod+;` | pull window into / push out of the neighbouring column |
-| `Mod+Z` | tabbed column |
-| `Mod+Return` / `Mod+D` / `Mod+V` | kitty / launcher / clipboard history |
-| `Mod+E` / `Mod+F3` | yazi / Thunar |
-| `Print`, `Mod+F4` | screenshot (region) |
-| `Mod+Alt+L` | lock |
-| `Mod+Shift+,` | cheat sheet of all binds |
-
-## Keys (AlephWM)
+## Keys
 
 | Keys | Action |
 |---|---|
