@@ -24,7 +24,8 @@ input {
     warp-mouse-to-focus
 }
 
-// Same arrangement as ~/.screenlayout/home.sh (i3). Run `niri msg outputs` to check names.
+// DP-1 on the left, HDMI-A-2 in the middle, the laptop screen (eDP-1) below the middle one
+// (same arrangement as AlephWM). Run `niri msg outputs` to check names.
 output "DP-1" {
     mode "2560x1440"
     position x=0 y=0
@@ -35,7 +36,7 @@ output "HDMI-A-2" {
 }
 output "eDP-1" {
     mode "1920x1080"
-    position x=4480 y=180
+    position x=2560 y=1260
 }
 
 layout {

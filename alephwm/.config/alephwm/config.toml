@@ -44,7 +44,8 @@ border_color = "#3b2a78"
 border_color_focused = "#e040fb"
 border_color_urgent = "#ff4f79"
 
-# same arrangement as the driftwm and niri sessions
+# same arrangement as the niri session: DP-1 on the left, HDMI-A-2 in the middle, and the
+# laptop screen (1536x864 at scale 1.25) below the middle one, centred
 [[output]]
 name = "DP-1"
 position = [0, 0]
@@ -56,7 +57,7 @@ position = [2560, 180]
 [[output]]
 name = "eDP-1"
 scale = 1.25
-position = [4480, 180]
+position = [2752, 1260]
 
 # --- in a window of another session (alephwm started from a graphical session):
 #     Super still reaches AlephWM there, through the host's window rule
